@@ -1,0 +1,27 @@
+body {
+    font-family: Arial, Helvetica, sans-serif;
+    background-color: #f0f0f0;
+    height: 90vh;
+}
+
+.console {
+    width: 768px;
+    height: 100%;
+    margin: auto;
+    font-size: 20px;
+    background-color: #caebe5;
+    padding: 20px 40px;
+}
+
+.error {
+    color: red;
+}
+.message {
+    color: #1d3a90;
+}
+
+.task-header {
+    font-size: 24px;
+    font-weight: bold;
+    margin-top: 20px;
+}

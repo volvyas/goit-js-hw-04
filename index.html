@@ -1,0 +1,43 @@
+<!doctype html>
+<html>
+    <head>
+        <title>HW2</title>
+        <meta charset="utf-8" />
+        <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+        <link rel="stylesheet" href="./css/main.css" />
+        <script>
+            function overrideArrayOut(array) {
+                if (array.length === 0) {
+                    return '[]';
+                } else {
+                    return array;
+                }
+            }
+
+            function log(message, className) {
+                if (message instanceof Array) {
+                    message = overrideArrayOut(message);
+                }
+                let classes = 'message ' + (className || '');
+                document.getElementById('console').innerHTML +=
+                    '<div class="' + classes + '">' + message + '</div>';
+                oldLog(message);
+            }
+            function error(error) {
+                document.getElementById('console').innerHTML +=
+                    '<div class="error">' + error + '</div>';
+                oldError(error);
+            }
+            const oldLog = console.log;
+            const oldError = console.error;
+            console.log = log;
+            console.error = error;
+        </script>
+        <script src="./js/task-1.js" defer></script>
+        <script src="./js/task-2.js" defer></script>
+        <script src="./js/task-3.js" defer></script>
+    </head>
+    <body>
+        <div id="console" class="console">Console override:</div>
+    </body>
+</html>
